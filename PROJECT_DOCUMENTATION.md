@@ -1,110 +1,110 @@
-# 📱 AuraFit - BMI Calculator — Semester Project Documentation Report
+# 📱 AuraFit — Semester Project Documentation Report
+
+**Course**: Mobile Application Development (CS02310)  
+**Department**: Software Engineering, Faculty of Information Technology, The University of Lahore  
+**Package Name**: `com.aurafit.bmicalculator`  
+**Application Title**: **AuraFit**  
 
 ---
 
-## 1. 📌 Project & Submission Details
+## 1. 📌 Group Members & Submission Metadata
 
-* **App Name**: AuraFit - BMI Calculator
-* **Course Code & Name**: CS02310 Mobile Application Development
-* **Group Members**:
-  1. **Usman Siddique** — SAP ID: `70144882`
-  2. **Muhammad Mohsin** — SAP ID: `70148217`
-* **Tech Stack**:
-  * **Language**: 100% Java
-  * **Architecture**: Android Activities + Fragments + ViewBinding
-  * **Database (CRUD)**: SQLite (`SQLiteOpenHelper`)
-  * **Preferences**: `SharedPreferences` (`SessionManager`)
-  * **UI Framework**: Material Components (Material Design 3 Theme)
-  * **List View**: `RecyclerView` + `CardView` items
-  * **Build System**: Gradle 8.10.2 + AGP 8.7.0
-  * **Target / Min SDK**: Target SDK 35 / Min SDK 26 (Android 8.0)
-* **GitHub Repository Link**: `https://github.com/<YOUR_GITHUB_USERNAME>/AuraFit3D`
-* **Branch Name**: `main`
-* **Latest Commit SHA**: `c0116d1`
-
----
-
-## 2. 🚀 Semester Project Guidelines Compliance Checklist (A1 & A2)
-
-| Requirement | Implementation Detail | Status |
+| Role / Responsibility | Member Name | SAP ID |
 |---|---|---|
-| **1. Splash Screen & Logo** | `SplashActivity.java` with logo (`ic_aurafit_logo.xml`), launcher icon, auto-session check. | ✅ Implemented |
-| **2. Auth (Login/SignUp/Logout)** | `LoginActivity.java`, `SignUpActivity.java` with full input validation, `SharedPreferences` session, and Logout option. | ✅ Implemented |
-| **3. Home Screen & Bottom Nav** | `MainActivity.java` with `BottomNavigationView` holding 4 Fragments (`HomeFragment`, `BmiCalculatorFragment`, `HistoryFragment`, `ProfileFragment`). | ✅ Implemented |
-| **4. RecyclerView + CardView** | `HistoryFragment.java`, `BmiAdapter.java`, `item_bmi_record.xml` rendering record cards with category status colors. | ✅ Implemented |
-| **5. Full CRUD Operations** | SQLite database helper (`DatabaseHelper.java`):<br>• **Create**: `AddBmiRecordActivity.java`<br>• **Read**: `HistoryFragment.java` & `BmiDetailActivity.java`<br>• **Update**: `EditBmiRecordActivity.java` (pre-filled data)<br>• **Delete**: `AlertDialog` confirmation in `BmiDetailActivity.java`. | ✅ Implemented |
-| **6. User Preferences & Profile** | `ProfileFragment.java` saving user preferences & session via `SharedPreferences`. | ✅ Implemented |
-| **7. Data Passed with Intents** | Record IDs and extra data passed across screens using `Intent.putExtra()`. | ✅ Implemented |
-| **8. Clear Feedback** | `Toast` notifications after every CRUD action, input error messages on EditTexts, and `AlertDialog` confirmation before deletion. | ✅ Implemented |
-| **9. Clean UI & Material Components** | Material 3 dark theme, unified color palette (`colors.xml`), vector icons. | ✅ Implemented |
-| **10. Minimum 8 Screens (Total 11)** | **7 Activities** + **4 Fragments** = **11 Screens Total** (Zero crashes). | ✅ Implemented |
+| **Screens, UI & Navigation** | **Usman Siddique** | `70144882` |
+| **Data, Database & Calculations** | **Muhammad Mohsin** | `70148217` |
+
+* **GitHub Repository Name**: `CS02310-AuraFit-SE`
+* **Branch Name**: `main`
+* **Target / Min SDK**: Target SDK 35 / Min SDK 26 (Android 8.0)
+* **Build System**: AGP 8.7.0 + Gradle 8.10.2 + JDK 17
+* **Primary Language**: 100% Pure Java
 
 ---
 
-## 3. 📂 Complete Java File Structure & Screen Inventory
+## 2. 🚀 Guideline Compliance Matrix (Section A1 & A2)
 
-### Activities (7 total)
-1. `SplashActivity.java` — App launcher screen with branding logo and 2-second transition timer.
-2. `LoginActivity.java` — User login screen with email & password input validation.
-3. `SignUpActivity.java` — New user registration screen with full name, email, and password validation.
-4. `MainActivity.java` — Core dashboard activity containing the `BottomNavigationView`.
-5. `AddBmiRecordActivity.java` — Form screen with validation to create a new BMI entry in SQLite (Create).
-6. `BmiDetailActivity.java` — Detailed view screen for a selected record with Edit and Delete actions (Read & Delete).
-7. `EditBmiRecordActivity.java` — Form screen pre-filled with existing record data to update SQLite (Update).
-
-### Fragments (4 total)
-1. `HomeFragment.java` — Dashboard overview showing total record counts, latest BMI score, and quick calculation shortcuts.
-2. `BmiCalculatorFragment.java` — Interactive BMI, BMR, Category & Healthy Weight Range calculator with save option.
-3. `HistoryFragment.java` — `RecyclerView` list screen displaying all SQLite records with empty state indicator.
-4. `ProfileFragment.java` — User profile details, `SharedPreferences` management, database clear option, and Logout.
-
-### Data & Utility Classes
-1. `model/BmiRecord.java` — Model class containing 9 fields (`id`, `name`, `date`, `height`, `weight`, `bmi`, `category`, `gender`, `age`).
-2. `db/DatabaseHelper.java` — `SQLiteOpenHelper` handling full CRUD operations on `bmi_records` table.
-3. `db/SessionManager.java` — `SharedPreferences` helper managing user login state and credentials.
-4. `util/BmiCalculator.java` — Calculation engine for BMI, category determination, and healthy weight ranges.
-5. `adapter/BmiAdapter.java` — Custom `RecyclerView.Adapter` binding `BmiRecord` objects to `CardView` items.
+| # | Requirement | Implementation & File Mapping | Status |
+|---|---|---|---|
+| **1** | **Splash Screen, Logo, Launcher Icon** | `SplashActivity.java` with scaling logo animation, wave background (`bg_wave.xml`), adaptive launcher icon (`ic_launcher.xml`), and 2-second transition timer. | ✅ Complete |
+| **2** | **Sign Up, Login, Validation & Logout** | `LoginActivity.java`, `SignUpActivity.java`, `SessionManager.java`. Input validation for email pattern, empty fields, and 6+ char password. Logout via `AlertDialog` confirmation in `ProfileFragment.java`. | ✅ Complete |
+| **3** | **Home & Bottom Navigation (5 Fragments)** | `MainActivity.java` with `BottomNavigationView` (`bottom_nav_menu.xml`) managing 5 fragments:<br>1. `HomeFragment.java`<br>2. `BmiCalculatorFragment.java`<br>3. `PlanFragment.java`<br>4. `HistoryFragment.java`<br>5. `ProfileFragment.java` | ✅ Complete |
+| **4** | **RecyclerView & CardView** | `HistoryFragment.java` (`BmiAdapter.java` + `item_bmi_record.xml`) and `PlanFragment.java` (`WorkoutAdapter.java` + `item_workout.xml`). | ✅ Complete |
+| **5** | **Full CRUD Operations (SQLite)** | Database Helper (`DatabaseHelper.java`, DB: `aurafit_bmi.db`):<br>• **Create**: `AddBmiRecordActivity.java`, `BmiCalculatorFragment.java`, & `PlanFragment.java`<br>• **Read**: `HistoryFragment.java` & `BmiDetailActivity.java`<br>• **Update**: `EditBmiRecordActivity.java` (pre-filled data)<br>• **Delete**: `AlertDialog` confirmation in `BmiDetailActivity.java` & `PlanFragment.java`. | ✅ Complete |
+| **6** | **User Preferences & SharedPreferences** | `ProfileFragment.java` & `SessionManager.java` saving user preferences, fitness targets, activity level, and session tokens via `SharedPreferences`. | ✅ Complete |
+| **7** | **Intents & Data Passing** | Record IDs (`RECORD_ID`) and names (`RECORD_NAME`) passed across activities via `Intent.putExtra()`. | ✅ Complete |
+| **8** | **Clear Feedback & Notifications** | `Toast` notifications on CRUD actions, `setError()` on inputs, and `AlertDialog` confirmations before deletions. | ✅ Complete |
+| **9** | **UI Theme & Online Image** | Material 3 dark theme (`themes.xml`, `colors.xml`), local vector icons, and online image banner loaded via **Glide** (`4.16.0`) in `HomeFragment.java`. | ✅ Complete |
+| **10** | **Minimum 8 Screens (Total 12)** | **7 Activities** + **5 Fragments** = **12 Screens Total** (Zero crashes). | ✅ Complete |
 
 ---
 
-## 4. 🗄️ Database & CRUD Architecture (A2)
+## 3. 📂 Screen & File Architecture (12 Screens Total)
 
-* **Database Name**: `aurafit_bmi.db`
-* **Table Name**: `bmi_records`
-* **Fields**:
-  1. `id` (INTEGER PRIMARY KEY AUTOINCREMENT)
-  2. `name` (TEXT)
-  3. `date` (TEXT)
-  4. `height` (REAL)
-  5. `weight` (REAL)
-  6. `bmi` (REAL)
-  7. `category` (TEXT)
-  8. `gender` (TEXT)
-  9. `age` (INTEGER)
+### Activities (7)
+1. **`SplashActivity.java`**: Animated splash screen with logo scale-in animation and session router.
+2. **`LoginActivity.java`**: Auth screen with email/password validation and login logic.
+3. **`SignUpActivity.java`**: Registration screen creating new accounts in `SessionManager`.
+4. **`MainActivity.java`**: Central host activity managing fragment replacement and bottom bar selection.
+5. **`AddBmiRecordActivity.java`**: Form activity to input and save new body check-ins into SQLite (Create).
+6. **`BmiDetailActivity.java`**: Detailed record viewer displaying complete metrics, Edit button, and Delete option (Read & Delete).
+7. **`EditBmiRecordActivity.java`**: Form activity pre-populated with existing record data to apply updates (Update).
 
----
+### Fragments (5)
+1. **`HomeFragment.java`**: Main dashboard featuring Glide online banner image (`ivHomeBanner`), quick stats, and quick calculation launcher.
+2. **`BmiCalculatorFragment.java`**: Interactive body check-in tool calculating BMI, BMR, TDEE, category, and healthy weight range with database saving option.
+3. **`PlanFragment.java`**: Workout tracker and water intake counter with SQLite workout CRUD operations (`WorkoutAdapter.java`).
+4. **`HistoryFragment.java`**: Check-in history list rendered via `RecyclerView` with live search filtering and empty state handling.
+5. **`ProfileFragment.java`**: User profile card, fitness goals config dialog (`dialog_fitness_profile.xml`), history clearing tool, and Logout action.
 
-## 5. 🛠️ Work Breakdown & Group Member Roles
-
-* 👤 **Usman Siddique (70144882)** — *Lead App Architecture & System Integration*:
-  * Created project structure, Java Activities (`SplashActivity`, `LoginActivity`, `SignUpActivity`, `MainActivity`), and Navigation logic.
-  * Implemented `SessionManager` (`SharedPreferences`), `BottomNavigationView`, and `ProfileFragment`.
-  * Designed layout XML files (`activity_login.xml`, `activity_main.xml`, `fragment_home.xml`, `fragment_profile.xml`).
-  * Performed APK compilation, build verification, and deployment on emulator.
-
-* 👤 **Muhammad Mohsin (70148217)** — *Database Specialist & CRUD Logic*:
-  * Developed `DatabaseHelper.java` (`SQLiteOpenHelper`) managing full SQLite CRUD operations.
-  * Implemented `AddBmiRecordActivity`, `BmiDetailActivity`, and `EditBmiRecordActivity` with `Intent` data passing.
-  * Created `BmiAdapter.java` and `item_bmi_record.xml` for `RecyclerView` list display in `HistoryFragment`.
-  * Built `BmiCalculator.java` utility and input validation rules.
+### Data & Helper Classes
+- **`model/BmiRecord.java`**: Data model containing 19 metric fields.
+- **`model/WorkoutLog.java`**: Data model for workout tracking.
+- **`db/DatabaseHelper.java`**: SQLite helper managing `bmi_records`, `workouts`, and `water_logs` tables.
+- **`db/SessionManager.java`**: `SharedPreferences` session wrapper.
+- **`util/BmiCalculator.java`**: Pure Java BMI math utility.
+- **`util/BodyMetrics.java`**: Pure Java engine for BMR, TDEE, target calories, macros, and water requirements.
+- **`adapter/BmiAdapter.java`**: `RecyclerView.Adapter` binding `BmiRecord` to `MaterialCardView`.
+- **`adapter/WorkoutAdapter.java`**: `RecyclerView.Adapter` binding `WorkoutLog` to `MaterialCardView`.
 
 ---
 
-## 6. 🐞 Issues Faced & Tackled
+## 4. 🗄️ Database Schema & CRUD Operations
+
+* **Database File**: `aurafit_bmi.db`
+* **Table 1 (`bmi_records`)**: `id`, `name`, `date`, `height`, `weight`, `bmi`, `category`, `gender`, `age`, `activity`, `goal`, `waist`, `bmr`, `tdee`, `calorie_target`, `body_fat`, `water_ml`, `protein_g`, `ideal_weight`.
+* **Table 2 (`workouts`)**: `id`, `title`, `date`, `minutes`, `intensity`, `calories`, `notes`.
+* **Table 3 (`water_logs`)**: `day`, `glasses`.
+
+---
+
+## 5. 👥 Task Division & Member Roles
+
+### 👤 Usman Siddique (`70144882`) — *UI & Navigation Lead*
+- Developed `SplashActivity.java`, `LoginActivity.java`, `SignUpActivity.java`, and `MainActivity.java`.
+- Configured `SessionManager.java` and `SharedPreferences` logic.
+- Built `HomeFragment.java` (including Glide online banner integration) and `ProfileFragment.java`.
+- Designed layout XMLs, bottom navigation menu (`bottom_nav_menu.xml`), and custom vector icons.
+
+### 👤 Muhammad Mohsin (`70148217`) — *Database & Calculations Specialist*
+- Developed `DatabaseHelper.java` (`SQLiteOpenHelper`) for multi-table CRUD (`bmi_records`, `workouts`, `water_logs`).
+- Implemented `AddBmiRecordActivity.java`, `BmiDetailActivity.java`, `EditBmiRecordActivity.java`, and `PlanFragment.java`.
+- Created `HistoryFragment.java`, `BmiAdapter.java`, and `WorkoutAdapter.java`.
+- Authored pure Java math utilities (`BmiCalculator.java`, `BodyMetrics.java`).
+
+---
+
+## 6. 🐞 Issues Faced & Solutions
 
 | # | Issue Description | Root Cause | Solution |
 |---|---|---|---|
-| **1** | **Kotlin to Java Migration Compiler Mismatch**: Errors during Compose to ViewBinding transition. | Residual Kotlin plugins and Compose references in Gradle files. | Removed Kotlin DSL plugins from `build.gradle.kts`, enabled `viewBinding = true`, and added Material Components. |
-| **2** | **RecyclerView Null Cursor Crashes**: Crashes when database has 0 records. | Missing empty state check in `HistoryFragment`. | Added `layoutEmpty` view toggle and checked `list.isEmpty()` before updating adapter. |
-| **3** | **Unwanted Record Deletion**: Accidentally deleting records on tap. | Direct deletion without confirmation prompt. | Added `AlertDialog` confirmation dialog before executing `dbHelper.deleteRecord()`. |
-| **4** | **Un-updated List After Record Edit**: History list not refreshing after returning from edit screen. | Database fetch was only executed inside `onCreate`. | Moved `loadHistoryData()` into `onResume()` lifecycle method of `HistoryFragment`. |
+| **1** | **Online Banner Exception**: App exception when loading home screen banner offline. | Missing network try-catch block during Glide image fetch. | Wrapped Glide loading call in try-catch block inside `HomeFragment.java`. |
+| **2** | **RecyclerView Refresh Lag**: History list not updating immediately after editing or adding a record. | Data loading was restricted to `onCreateView`. | Moved data fetch logic to `onResume()` lifecycle callback in `HistoryFragment.java`. |
+| **3** | **Accidental Record Deletes**: Tapping delete immediately removed records without prompt. | Missing user confirmation step. | Integrated `AlertDialog` builder before calling `databaseHelper.deleteRecord()`. |
+
+---
+
+## 7. 🧪 Testing Summary
+
+- **JVM Unit Tests**: Passed 4/4 core biometric calculations unit tests (`app:testDebugUnitTest`).
+- **Emulator Verification**: Tested cold startup, session persistence, CRUD operations, list search filter, Glide image loading, and logout flow on Android 14 (API 34/35).

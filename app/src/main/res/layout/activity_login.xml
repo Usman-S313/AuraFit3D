@@ -32,7 +32,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Log in to access your BMI health records"
+            android:text="Log in to AuraFit"
             android:textColor="@color/text_secondary"
             android:textSize="14sp" />
 

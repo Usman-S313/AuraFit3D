@@ -9,6 +9,7 @@ import com.aurafit.bmicalculator.databinding.ActivityMainBinding;
 import com.aurafit.bmicalculator.fragment.BmiCalculatorFragment;
 import com.aurafit.bmicalculator.fragment.HistoryFragment;
 import com.aurafit.bmicalculator.fragment.HomeFragment;
+import com.aurafit.bmicalculator.fragment.PlanFragment;
 import com.aurafit.bmicalculator.fragment.ProfileFragment;
 
 public class MainActivity extends AppCompatActivity {
@@ -34,6 +35,8 @@ public class MainActivity extends AppCompatActivity {
                 selectedFragment = new HomeFragment();
             } else if (itemId == R.id.nav_calculator) {
                 selectedFragment = new BmiCalculatorFragment();
+            } else if (itemId == R.id.nav_plan) {
+                selectedFragment = new PlanFragment();
             } else if (itemId == R.id.nav_history) {
                 selectedFragment = new HistoryFragment();
             } else if (itemId == R.id.nav_profile) {

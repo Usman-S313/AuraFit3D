@@ -58,11 +58,13 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        // Successful login validation
-        String userName = email.split("@")[0];
-        sessionManager.createLoginSession(userName, email);
+        String error = sessionManager.login(email, password);
+        if (error != null) {
+            Toast.makeText(this, error, Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-        Toast.makeText(this, "Login successful! Welcome " + userName, Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Login successful! Welcome " + sessionManager.getUserName(), Toast.LENGTH_SHORT).show();
 
         Intent intent = new Intent(LoginActivity.this, MainActivity.class);
         startActivity(intent);

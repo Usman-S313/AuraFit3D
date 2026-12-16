@@ -9,7 +9,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.aurafit.bmicalculator.databinding.ActivityAddBmiBinding;
 import com.aurafit.bmicalculator.db.DatabaseHelper;
 import com.aurafit.bmicalculator.model.BmiRecord;
+import com.aurafit.bmicalculator.db.SessionManager;
 import com.aurafit.bmicalculator.util.BmiCalculator;
+import com.aurafit.bmicalculator.util.BodyMetrics;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -36,9 +38,10 @@ public class AddBmiRecordActivity extends AppCompatActivity {
         String heightStr = binding.etHeight.getText() != null ? binding.etHeight.getText().toString().trim() : "";
         String weightStr = binding.etWeight.getText() != null ? binding.etWeight.getText().toString().trim() : "";
         String ageStr = binding.etAge.getText() != null ? binding.etAge.getText().toString().trim() : "";
+        String waistStr = binding.etWaist.getText() != null ? binding.etWaist.getText().toString().trim() : "";
 
         if (TextUtils.isEmpty(name)) {
-            name = "BMI Record";
+            name = "Check-in";
         }
 
         if (TextUtils.isEmpty(heightStr)) {
@@ -61,12 +64,14 @@ public class AddBmiRecordActivity extends AppCompatActivity {
 
         double height;
         double weight;
+        double waist = 0;
         int age;
 
         try {
             height = Double.parseDouble(heightStr);
             weight = Double.parseDouble(weightStr);
             age = Integer.parseInt(ageStr);
+            if (!TextUtils.isEmpty(waistStr)) waist = Double.parseDouble(waistStr);
         } catch (NumberFormatException e) {
             Toast.makeText(this, "Invalid numeric values entered", Toast.LENGTH_SHORT).show();
             return;
@@ -83,6 +88,9 @@ public class AddBmiRecordActivity extends AppCompatActivity {
         String date = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(new Date());
 
         BmiRecord record = new BmiRecord(0, name, date, height, weight, bmi, category, gender, age);
+        SessionManager session = new SessionManager(this);
+        BodyMetrics.attach(record, session.getActivity(), session.getGoal(), waist);
+        session.saveFitnessProfile(gender, age, height, session.getActivity(), session.getGoal(), session.getTargetWeight());
         long id = dbHelper.insertRecord(record);
 
         if (id > 0) {

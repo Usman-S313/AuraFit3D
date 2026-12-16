@@ -2,15 +2,23 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_dark"
-    android:padding="32dp">
+    android:background="@color/background_dark">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:layout_alignParentBottom="true"
+        android:contentDescription="Wave background"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_wave" />
 
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
         android:gravity="center"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="32dp">
 
         <ImageView
             android:id="@+id/ivLogo"
@@ -32,7 +40,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="BMI &amp; Health Tracker"
+            android:text="Train. Track. Transform."
             android:textColor="@color/text_secondary"
             android:textSize="16sp" />
 
@@ -49,7 +57,7 @@
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"
-        android:text="Version 1.0.0"
+        android:text="Version 2.0.0"
         android:textColor="@color/text_muted"
         android:textSize="12sp" />
 

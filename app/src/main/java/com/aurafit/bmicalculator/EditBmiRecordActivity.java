@@ -10,6 +10,7 @@ import com.aurafit.bmicalculator.databinding.ActivityEditBmiBinding;
 import com.aurafit.bmicalculator.db.DatabaseHelper;
 import com.aurafit.bmicalculator.model.BmiRecord;
 import com.aurafit.bmicalculator.util.BmiCalculator;
+import com.aurafit.bmicalculator.util.BodyMetrics;
 
 import java.util.Locale;
 
@@ -52,6 +53,9 @@ public class EditBmiRecordActivity extends AppCompatActivity {
         binding.etHeight.setText(String.format(Locale.US, "%.1f", currentRecord.getHeight()));
         binding.etWeight.setText(String.format(Locale.US, "%.1f", currentRecord.getWeight()));
         binding.etAge.setText(String.valueOf(currentRecord.getAge()));
+        if (currentRecord.getWaist() > 0) {
+            binding.etWaist.setText(String.format(Locale.US, "%.1f", currentRecord.getWaist()));
+        }
 
         if ("Female".equalsIgnoreCase(currentRecord.getGender())) {
             binding.rbFemale.setChecked(true);
@@ -65,9 +69,10 @@ public class EditBmiRecordActivity extends AppCompatActivity {
         String heightStr = binding.etHeight.getText() != null ? binding.etHeight.getText().toString().trim() : "";
         String weightStr = binding.etWeight.getText() != null ? binding.etWeight.getText().toString().trim() : "";
         String ageStr = binding.etAge.getText() != null ? binding.etAge.getText().toString().trim() : "";
+        String waistStr = binding.etWaist.getText() != null ? binding.etWaist.getText().toString().trim() : "";
 
         if (TextUtils.isEmpty(name)) {
-            name = "BMI Record";
+            name = "Check-in";
         }
 
         if (TextUtils.isEmpty(heightStr)) {
@@ -90,12 +95,14 @@ public class EditBmiRecordActivity extends AppCompatActivity {
 
         double height;
         double weight;
+        double waist = 0;
         int age;
 
         try {
             height = Double.parseDouble(heightStr);
             weight = Double.parseDouble(weightStr);
             age = Integer.parseInt(ageStr);
+            if (!TextUtils.isEmpty(waistStr)) waist = Double.parseDouble(waistStr);
         } catch (NumberFormatException e) {
             Toast.makeText(this, "Invalid numeric values entered", Toast.LENGTH_SHORT).show();
             return;
@@ -117,6 +124,7 @@ public class EditBmiRecordActivity extends AppCompatActivity {
         currentRecord.setGender(gender);
         currentRecord.setBmi(bmi);
         currentRecord.setCategory(category);
+        BodyMetrics.attach(currentRecord, currentRecord.getActivity(), currentRecord.getGoal(), waist);
 
         int rowsAffected = dbHelper.updateRecord(currentRecord);
 

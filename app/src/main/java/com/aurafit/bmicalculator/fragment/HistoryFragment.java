@@ -2,10 +2,11 @@ package com.aurafit.bmicalculator.fragment;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -28,6 +29,7 @@ public class HistoryFragment extends Fragment {
     private DatabaseHelper dbHelper;
     private BmiAdapter adapter;
     private List<BmiRecord> recordList = new ArrayList<>();
+    private List<BmiRecord> allRecords = new ArrayList<>();
 
     @Nullable
     @Override
@@ -46,12 +48,27 @@ public class HistoryFragment extends Fragment {
         adapter = new BmiAdapter(recordList, record -> {
             Intent intent = new Intent(requireContext(), BmiDetailActivity.class);
             intent.putExtra("RECORD_ID", record.getId());
+            intent.putExtra("RECORD_NAME", record.getName() == null ? "Check-in" : record.getName());
             startActivity(intent);
         });
         binding.rvHistory.setAdapter(adapter);
 
-        binding.fabAddRecord.setOnClickListener(v -> {
-            startActivity(new Intent(requireContext(), AddBmiRecordActivity.class));
+        binding.fabAddRecord.setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), AddBmiRecordActivity.class)));
+
+        binding.etSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                applyFilter(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
         });
     }
 
@@ -63,17 +80,26 @@ public class HistoryFragment extends Fragment {
 
     private void loadHistoryData() {
         if (dbHelper == null) return;
-        recordList = dbHelper.getAllRecords();
+        allRecords = dbHelper.getAllRecords();
+        String query = binding.etSearch.getText() != null ? binding.etSearch.getText().toString() : "";
+        applyFilter(query);
+    }
 
-        if (recordList.isEmpty()) {
-            binding.layoutEmpty.setVisibility(View.VISIBLE);
-            binding.rvHistory.setVisibility(View.GONE);
-            Toast.makeText(requireContext(), "History list is currently empty", Toast.LENGTH_SHORT).show();
-        } else {
-            binding.layoutEmpty.setVisibility(View.GONE);
-            binding.rvHistory.setVisibility(View.VISIBLE);
-            adapter.updateList(recordList);
+    private void applyFilter(String query) {
+        String needle = query == null ? "" : query.trim().toLowerCase(java.util.Locale.US);
+        recordList = new ArrayList<>();
+        for (BmiRecord record : allRecords) {
+            String blob = ((record.getName() == null ? "" : record.getName()) + " "
+                    + (record.getCategory() == null ? "" : record.getCategory()) + " "
+                    + (record.getGoal() == null ? "" : record.getGoal())).toLowerCase(java.util.Locale.US);
+            if (needle.isEmpty() || blob.contains(needle)) {
+                recordList.add(record);
+            }
         }
+        boolean empty = recordList.isEmpty();
+        binding.layoutEmpty.setVisibility(empty ? View.VISIBLE : View.GONE);
+        binding.rvHistory.setVisibility(empty ? View.GONE : View.VISIBLE);
+        adapter.updateList(recordList);
     }
 
     @Override

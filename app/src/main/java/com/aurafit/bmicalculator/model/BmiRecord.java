@@ -12,6 +12,16 @@ public class BmiRecord implements Serializable {
     private String category;
     private String gender;
     private int age;
+    private String activity = "Moderate";
+    private String goal = "Maintain";
+    private double waist;
+    private double bmr;
+    private double tdee;
+    private int calorieTarget;
+    private double bodyFat;
+    private int waterMl;
+    private int proteinG;
+    private double idealWeight;
 
     public BmiRecord() {
     }
@@ -98,5 +108,85 @@ public class BmiRecord implements Serializable {
 
     public void setAge(int age) {
         this.age = age;
+    }
+
+    public String getActivity() {
+        return activity;
+    }
+
+    public void setActivity(String activity) {
+        this.activity = activity;
+    }
+
+    public String getGoal() {
+        return goal;
+    }
+
+    public void setGoal(String goal) {
+        this.goal = goal;
+    }
+
+    public double getWaist() {
+        return waist;
+    }
+
+    public void setWaist(double waist) {
+        this.waist = waist;
+    }
+
+    public double getBmr() {
+        return bmr;
+    }
+
+    public void setBmr(double bmr) {
+        this.bmr = bmr;
+    }
+
+    public double getTdee() {
+        return tdee;
+    }
+
+    public void setTdee(double tdee) {
+        this.tdee = tdee;
+    }
+
+    public int getCalorieTarget() {
+        return calorieTarget;
+    }
+
+    public void setCalorieTarget(int calorieTarget) {
+        this.calorieTarget = calorieTarget;
+    }
+
+    public double getBodyFat() {
+        return bodyFat;
+    }
+
+    public void setBodyFat(double bodyFat) {
+        this.bodyFat = bodyFat;
+    }
+
+    public int getWaterMl() {
+        return waterMl;
+    }
+
+    public void setWaterMl(int waterMl) {
+        this.waterMl = waterMl;
+    }
+
+    public int getProteinG() {
+        return proteinG;
+    }
+
+    public void setProteinG(int proteinG) {
+        this.proteinG = proteinG;
+    }
+
+    public double getIdealWeight() {
+        return idealWeight;
+    }
+
+    public void setIdealWeight(double idealWeight) {
+        this.idealWeight = idealWeight;
     }
 }

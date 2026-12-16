@@ -63,7 +63,7 @@ public class SignUpActivity extends AppCompatActivity {
             return;
         }
 
-        sessionManager.createLoginSession(name, email);
+        sessionManager.registerAccount(name, email, password);
         Toast.makeText(this, "Account created successfully!", Toast.LENGTH_SHORT).show();
 
         Intent intent = new Intent(SignUpActivity.this, MainActivity.class);

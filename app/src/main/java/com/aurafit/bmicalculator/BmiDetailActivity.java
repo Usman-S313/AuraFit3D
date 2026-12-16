@@ -12,6 +12,7 @@ import androidx.core.content.ContextCompat;
 import com.aurafit.bmicalculator.databinding.ActivityBmiDetailBinding;
 import com.aurafit.bmicalculator.db.DatabaseHelper;
 import com.aurafit.bmicalculator.model.BmiRecord;
+import com.aurafit.bmicalculator.util.BodyMetrics;
 
 import java.util.Locale;
 
@@ -31,6 +32,10 @@ public class BmiDetailActivity extends AppCompatActivity {
         dbHelper = new DatabaseHelper(this);
 
         recordId = getIntent().getLongExtra("RECORD_ID", -1);
+        String passedName = getIntent().getStringExtra("RECORD_NAME");
+        if (passedName != null && !passedName.isEmpty()) {
+            binding.tvDetailTitle.setText(passedName);
+        }
         if (recordId == -1) {
             Toast.makeText(this, "Error loading record details", Toast.LENGTH_SHORT).show();
             finish();
@@ -40,6 +45,8 @@ public class BmiDetailActivity extends AppCompatActivity {
         binding.btnEdit.setOnClickListener(v -> {
             Intent intent = new Intent(BmiDetailActivity.this, EditBmiRecordActivity.class);
             intent.putExtra("RECORD_ID", recordId);
+            intent.putExtra("RECORD_NAME", currentRecord != null && currentRecord.getName() != null
+                    ? currentRecord.getName() : binding.tvDetailTitle.getText().toString());
             startActivity(intent);
         });
 
@@ -66,7 +73,13 @@ public class BmiDetailActivity extends AppCompatActivity {
         binding.tvDetailCategory.setText(currentRecord.getCategory());
         binding.tvDetailHeight.setText(String.format(Locale.US, "Height: %.1f cm", currentRecord.getHeight()));
         binding.tvDetailWeight.setText(String.format(Locale.US, "Weight: %.1f kg", currentRecord.getWeight()));
-        binding.tvDetailAgeGender.setText(String.format(Locale.US, "Age: %d | Gender: %s", currentRecord.getAge(), currentRecord.getGender()));
+        binding.tvDetailAgeGender.setText(String.format(Locale.US, "Age: %d | Gender: %s | %s · %s",
+                currentRecord.getAge(), currentRecord.getGender(), currentRecord.getGoal(), currentRecord.getActivity()));
+        BodyMetrics.Snapshot snap = BodyMetrics.analyze(
+                currentRecord.getAge(), currentRecord.getGender(), currentRecord.getHeight(),
+                currentRecord.getWeight(), currentRecord.getWaist(),
+                currentRecord.getActivity(), currentRecord.getGoal());
+        binding.tvDetailPlan.setText(snap.summary());
 
         int colorRes = R.color.bmi_normal;
         if ("Underweight".equalsIgnoreCase(currentRecord.getCategory())) {

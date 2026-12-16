@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AuraFit - BMI Calculator</string>
+    <string name="app_name">AuraFit</string>
     <string name="title_home">Home</string>
-    <string name="title_calculator">Calculator</string>
+    <string name="title_calculator">Body</string>
+    <string name="title_plan">Plan</string>
     <string name="title_history">History</string>
     <string name="title_profile">Profile</string>
     <string name="title_login">Login</string>
     <string name="title_sign_up">Sign Up</string>
-    <string name="title_add_record">Add BMI Record</string>
-    <string name="title_edit_record">Edit BMI Record</string>
-    <string name="title_record_detail">Record Details</string>
+    <string name="title_add_record">Add check-in</string>
+    <string name="title_edit_record">Edit check-in</string>
+    <string name="title_record_detail">Check-in</string>
     <string name="logout">Logout</string>
 </resources>

@@ -15,7 +15,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="BMI History Logs"
+            android:text="Progress log"
             android:textColor="@color/text_primary"
             android:textSize="24sp"
             android:textStyle="bold" />
@@ -24,9 +24,20 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Tap a record to view details or edit"
+            android:text="Search, open, edit, or delete a check-in"
             android:textColor="@color/text_secondary"
             android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/etSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@color/input_bg"
+            android:hint="Search name, goal, or category"
+            android:padding="12dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_muted" />
 
     </LinearLayout>
 
@@ -68,7 +79,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Add your first BMI record to see it here."
+            android:text="Save a body check and it will show up here."
             android:textColor="@color/text_muted"
             android:textSize="14sp" />
 
