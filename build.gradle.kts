@@ -1,8 +1,5 @@
-// Top-level build file —AuraFit3D
-// SRS v3.0 — 2D-First Edition
+// Top-level build file — AuraFit BMI Calculator
 
 plugins {
     id("com.android.application") version "8.7.0" apply false
-    id("org.jetbrains.kotlin.android") version "2.0.21" apply false
-    id("org.jetbrains.kotlin.plugin.compose") version "2.0.21" apply false
 }
