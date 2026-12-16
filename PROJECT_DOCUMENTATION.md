@@ -14,7 +14,7 @@
 | **Screens, UI & Navigation** | **Usman Siddique** | `70144882` |
 | **Data, Database & Calculations** | **Muhammad Mohsin** | `70148217` |
 
-* **GitHub Repository Name**: `CS02310-AuraFit-SE`
+* **GitHub Repository Link**: `https://github.com/Usman-S313/AuraFit3D`
 * **Branch Name**: `main`
 * **Target / Min SDK**: Target SDK 35 / Min SDK 26 (Android 8.0)
 * **Build System**: AGP 8.7.0 + Gradle 8.10.2 + JDK 17
