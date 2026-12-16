@@ -9,7 +9,7 @@ Team:
 
 App name: **AuraFit**  
 Package: `com.aurafit.bmicalculator`  
-GitHub: add the public link here before submission. The required repository name is `CS02310-AuraFit-<Section>`.
+GitHub: https://github.com/Usman-S313/AuraFit3D
 
 This file is the map of the project. It says what the guidelines ask for, whether AuraFit does it, and the exact file where that work lives. Use it for the viva and as the source for the PDF document and the slides.
 
